@@ -1,0 +1,391 @@
+/*
+  Design: a corrugated-packaging company, so the page borrows from the carton itself.
+  Kraft board for the hero, one-colour flexo blue for print, a stamp for the latest results,
+  and the fluted edge of cut cardboard between the hero and the page.
+*/
+/* Self-hosted Archivo variable (SIL OFL); latin-ext carries the ₹ sign. */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  /* Preloaded in index.html, so "block" costs a few ms and the text never swaps fonts after it appears. */
+  font-display: block;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+18F, U+192, U+19D, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+272, U+2B9-2BA, U+2BC, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+311, U+31B, U+323, U+326-328, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+2113;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  /* Preloaded in index.html, so "block" costs a few ms and the text never swaps fonts after it appears. */
+  font-display: block;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF;
+}
+
+:root {
+  --kraft: #C9A27A;
+  --kraft-edge: #BF956A;
+  --kraft-deep: #8A6440;
+  --blue: #1D3A8A;
+  --ink: #14213D;
+  --muted: #5B5346;
+  --liner: #F5F5F2;
+  --paper: #FFFFFF;
+  --line: #E6E2DA;
+  --up: #2F7D4F;
+  --down: #C2362B;
+
+  --gap: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --section: clamp(4rem, 2.5rem + 6vw, 7rem);
+  --header-h: 3.5rem;
+
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 100%;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--blue); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+[id] { scroll-margin-top: calc(var(--header-h) + 1rem); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip {
+  position: absolute; left: 1rem; top: -4rem; z-index: 20;
+  background: var(--ink); color: #fff; padding: 0.75rem 1rem; border-radius: 6px;
+}
+.skip:focus { top: 0.5rem; }
+
+.wrap { width: min(100% - 2 * var(--gap), 70rem); margin-inline: auto; }
+
+dd, td, .year__date, .stamp { font-variant-numeric: tabular-nums; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+
+h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 800; font-stretch: 112%;
+  line-height: 1.1; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.lead { font-size: 1.125rem; color: var(--muted); max-width: 60ch; margin-top: 0.75rem; }
+
+/* ---------- Top bar ---------- */
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--kraft); }
+.topbar__inner { display: flex; align-items: center; gap: 1rem; min-height: var(--header-h); }
+.brand {
+  color: var(--ink); text-decoration: none; white-space: nowrap;
+  font-weight: 800; font-stretch: 112%; font-size: 1.0625rem;
+}
+.nav { display: flex; gap: 0.25rem; margin-left: auto; }
+.topbar nav { margin-left: auto; }
+.nav a {
+  display: flex; align-items: center; min-height: 44px; padding: 0 0.75rem;
+  color: var(--ink); text-decoration: none; font-weight: 500; white-space: nowrap; border-radius: 4px;
+}
+.nav a:hover { background: rgb(20 33 61 / 0.08); }
+@media (max-width: 30rem) {
+  .brand__rest { display: none; }
+  .nav a { padding: 0 0.5rem; font-size: 0.9375rem; }
+}
+@media (max-width: 22.5rem) {
+  .nav a { padding: 0 0.375rem; font-size: 0.875rem; }
+}
+
+/* ---------- Hero: the carton ---------- */
+.hero {
+  background: var(--kraft); position: relative;
+  /* Fills the first screen on every device, so the cardboard edge is always the hero's bottom. */
+  min-height: calc(100svh - var(--header-h));
+  display: flex; flex-direction: column;
+}
+.hero__grid {
+  flex: 1; align-content: center;
+  display: grid; gap: 2.5rem; align-items: center;
+  padding-block: clamp(2.5rem, 1rem + 6vw, 6rem) clamp(3rem, 1.5rem + 6vw, 6.5rem);
+}
+@media (min-width: 56rem) { .hero__grid { grid-template-columns: 1.5fr 1fr; gap: 3rem; } }
+
+.hero__company { font-weight: 600; font-size: 1rem; margin-bottom: 1rem; }
+.hero h1 {
+  color: var(--blue);
+  font-size: clamp(2.5rem, 1rem + 6.4vw, 6.25rem);
+  font-weight: 900; font-stretch: 125%;
+  line-height: 0.95; letter-spacing: -0.015em;
+  max-width: 14ch; text-wrap: balance;
+}
+.hero__summary { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); max-width: 38ch; margin-top: 1.5rem; }
+
+/* The box maker's stamp: the one loud element on the page. */
+.stamp {
+  justify-self: center;
+  width: min(100%, 19.5rem); aspect-ratio: 1;
+  border: 5px solid var(--blue); border-radius: 50%;
+  /* Darker than the headline blue: the stamp's small text needs 4.5:1 on kraft. */
+  --stamp-ink: #14296B;
+  padding: 7px; color: var(--stamp-ink); border-color: var(--stamp-ink);
+  transform: rotate(-7deg);
+  mix-blend-mode: multiply;
+}
+.stamp__ring {
+  height: 100%; border: 2px solid var(--stamp-ink); border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 1.5rem;
+}
+.stamp__top { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.75rem; }
+.stamp__label { font-size: 0.8125rem; font-weight: 500; }
+.stamp__big { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); font-weight: 900; font-stretch: 112%; line-height: 1.1; margin-bottom: 0.5rem; }
+.stamp__mid { font-size: 1.5rem; font-weight: 800; font-stretch: 112%; line-height: 1.1; }
+.stamp__bottom { font-size: 0.8125rem; font-weight: 600; margin-top: 0.75rem; padding-top: 0.625rem; border-top: 2px solid var(--stamp-ink); }
+.stamp .mark { color: var(--stamp-ink); }
+@media (min-width: 56rem) { .stamp { justify-self: end; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp { animation: stamp 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 300ms both; }
+  @keyframes stamp {
+    from { opacity: 0; transform: rotate(-12deg) scale(1.4); }
+    to { opacity: 1; transform: rotate(-7deg) scale(1); }
+  }
+}
+
+/* The cut edge of corrugated board: liner, flute, liner. */
+.flute {
+  height: 26px;
+  background-color: var(--kraft-edge);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26' viewBox='0 0 36 26'%3E%3Crect width='36' height='4' fill='%238A6440'/%3E%3Crect y='22' width='36' height='4' fill='%238A6440'/%3E%3Cpath d='M0 21C9 21 9 5 18 5S27 21 36 21' fill='none' stroke='%238A6440' stroke-width='2.5'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+/* ---------- The story in one minute ---------- */
+.oneminute { padding-block: clamp(3rem, 2rem + 4vw, 5rem); }
+.oneminute__title { font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); }
+.oneminute__list { display: grid; gap: 1.75rem; margin-top: 1.75rem; }
+@media (min-width: 48rem) { .oneminute__list { grid-template-columns: repeat(3, 1fr); gap: var(--gap); } }
+.oneminute__list li { font-size: 1.125rem; line-height: 1.5; max-width: 40ch; }
+/* A strip of packing tape above each point. */
+.oneminute__list li::before {
+  content: ''; display: block; width: 3rem; height: 6px; margin-bottom: 0.875rem;
+  background: var(--kraft); border-radius: 1px;
+}
+
+/* ---------- Sales and profit ---------- */
+.money { background: var(--liner); padding-block: var(--section); }
+.money--loading { min-height: 46rem; }
+/* One panel: series chips, the chart, and the selected year's numbers beside it. */
+.fin {
+  display: grid; gap: 1.25rem; margin-top: 2.25rem;
+  background: var(--paper); border-radius: 6px; padding: 1.25rem;
+  grid-template-areas: "chips" "detail" "chart";
+}
+@media (min-width: 56rem) {
+  .fin { grid-template-columns: minmax(0, 1fr) 17rem; grid-template-areas: "chips chips" "chart detail"; column-gap: 2rem; padding: 1.5rem; }
+}
+.fin__chart { grid-area: chart; min-width: 0; margin-left: -0.75rem; }
+.recharts-wrapper :focus { outline: none; }
+
+.chips { grid-area: chips; display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; margin: 0; padding: 0; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem 0 0.75rem;
+  border-radius: 999px; background: var(--liner); color: var(--muted);
+  font-weight: 600; cursor: pointer; user-select: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip:has(input:checked) { background: var(--ink); color: var(--paper); }
+.chip:not(:has(input:checked)):hover { color: var(--ink); }
+.chip:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+.chip:has(input:disabled) { cursor: default; }
+/* The swatch doubles as the checkbox: filled with a tick when on, an empty outline when off. */
+.chip .swatch {
+  width: 1.125rem; height: 1.125rem; border-radius: 4px;
+  box-shadow: inset 0 0 0 2px currentColor; background: transparent;
+}
+.chip:has(input:checked) .swatch {
+  box-shadow: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.5l2.3 2.3L9.5 3.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center; background-size: 0.8rem;
+}
+.chip--revenue:has(input:checked) .swatch { background-color: #A8774A; }
+.chip--profit:has(input:checked) .swatch { background-color: var(--up); }
+
+.swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; flex: none; }
+.swatch--sales { background: #A8774A; }
+.swatch--profit { background: var(--up); }
+.swatch--loss { background: var(--down); }
+
+.detail { grid-area: detail; background: var(--liner); border-radius: 6px; padding: 1rem 1.125rem 1.125rem; align-self: start; }
+.detail__head { display: flex; align-items: center; justify-content: space-between; margin: -0.25rem -0.5rem 0.75rem; }
+.detail__fy { font-size: 1.375rem; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+.detail__step {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.detail__step:hover:not(:disabled) { background: rgb(20 33 61 / 0.08); }
+.detail__step:disabled { color: #B8B0A2; cursor: default; }
+.detail__rows { display: grid; gap: 1rem; }
+.detail__row dt { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted); }
+.detail__value { font-size: 1.5rem; font-weight: 800; font-stretch: 112%; line-height: 1.2; }
+.detail__change { display: flex; align-items: center; gap: 0.25rem; font-size: 0.9375rem; font-weight: 500; margin-top: 0.125rem; }
+.detail__change strong { font-weight: 800; }
+.detail__vs { color: var(--muted); font-weight: 400; }
+.detail__note { font-size: 0.8125rem; font-weight: 700; color: var(--ink); margin-top: 0.25rem; }
+.detail__empty, .detail__foot { font-size: 0.9375rem; color: var(--muted); }
+.detail__foot { margin-top: 0.875rem; }
+@media (max-width: 55.99rem) {
+  .detail__rows { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+}
+
+.money__foot { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; }
+.money__note { font-size: 0.875rem; color: var(--muted); }
+.table-toggle { flex: 1 1 100%; order: 2; }
+.table-toggle summary {
+  cursor: pointer; min-height: 44px; display: inline-flex; align-items: center;
+  font-weight: 600; color: var(--blue);
+}
+.table-scroll { overflow-x: auto; margin-top: 0.5rem; background: var(--paper); border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; min-width: 34rem; }
+th, td { text-align: right; padding: 0.625rem 1rem; white-space: nowrap; }
+th:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line); }
+tbody tr:nth-child(even) { background: var(--liner); }
+
+/* ---------- Year by year ---------- */
+.years { padding-block: var(--section); }
+/* Chapter colours: where the story is heading, not a single year's result. */
+.arc__step--start, .chapter--start { --chapter: var(--kraft-deep); }
+.arc__step--growth, .chapter--growth { --chapter: var(--up); }
+.arc__step--setback, .chapter--setback { --chapter: var(--down); }
+.arc__step--recovery, .chapter--recovery { --chapter: var(--blue); }
+
+/* The story at a glance: one segment per chapter, as wide as the years it lasted. */
+.arc { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 0.5rem; margin-top: 2rem; }
+@media (min-width: 48rem) { .arc { display: flex; gap: 0.375rem; } .arc__step { flex-basis: 0; min-width: 0; } }
+.arc__step a {
+  display: flex; flex-direction: column; gap: 0.125rem; min-height: 44px;
+  padding-top: 0.75rem; border-top: 6px solid var(--chapter);
+  color: var(--ink); text-decoration: none;
+}
+.arc__step a:hover .arc__title { text-decoration: underline; text-underline-offset: 0.18em; }
+.arc__title { font-weight: 800; font-stretch: 112%; font-size: 1.0625rem; line-height: 1.2; color: var(--chapter); }
+.arc__period { font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.chapters { display: grid; gap: clamp(2.5rem, 1.5rem + 3vw, 4rem); margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+.chapter__head {
+  background: var(--liner); border-radius: 6px; border-top: 6px solid var(--chapter);
+  padding: 1.125rem 1.25rem 1.25rem; display: grid; gap: 0.25rem;
+}
+@media (min-width: 48rem) {
+  .chapter__head { grid-template-columns: auto 1fr; column-gap: 1rem; align-items: baseline; padding: 1.375rem 1.75rem 1.5rem; }
+  .chapter__summary { grid-column: 1 / -1; }
+}
+.chapter__title { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); font-weight: 900; font-stretch: 125%; line-height: 1.1; color: var(--chapter); }
+.chapter__period { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+.chapter__summary { font-size: 1.125rem; max-width: 60ch; margin-top: 0.375rem; }
+
+.timeline { margin-top: 1rem; display: grid; gap: 0.5rem; }
+.year { display: grid; gap: 0.25rem 2.5rem; padding-block: 1.25rem; }
+@media (min-width: 48rem) { .year { grid-template-columns: 9rem 1fr; } }
+.year__fy {
+  color: var(--kraft-deep);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 800; font-stretch: 80%; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* The bar's colour carries the year's result: green profit, red loss, dashed for no accounts. */
+.year__body {
+  display: grid; gap: 0.875rem; max-width: 46rem;
+  padding-left: 1.25rem; border-left: 4px solid var(--up);
+}
+.year--loss .year__body { border-left-color: var(--down); }
+.year--missing .year__body { border-left: 4px dashed #B8B0A2; }
+.year__headline { font-size: 1.1875rem; font-weight: 500; line-height: 1.45; }
+.year--missing .year__headline { color: var(--muted); }
+.year__figures { display: flex; flex-wrap: wrap; gap: 0.5rem 2.25rem; }
+.year__figures dt { font-size: 0.8125rem; color: var(--muted); }
+.year__figures dd { font-weight: 700; font-size: 1.125rem; }
+.year__events { display: grid; gap: 0.5rem; font-size: 1rem; }
+.year__events li { display: grid; gap: 0.125rem; }
+.year__date { font-size: 0.875rem; color: var(--muted); }
+@media (min-width: 40rem) { .year__events li { grid-template-columns: 7rem 1fr; gap: 1rem; } .year__date { padding-top: 0.1rem; } }
+
+/* A rubber-stamp mark, as cartons get "fragile" stamped on them. */
+.tag {
+  justify-self: start; transform: rotate(-2deg);
+  border: 2px solid var(--down); color: var(--down); border-radius: 3px;
+  padding: 0.0625rem 0.5rem; font-size: 0.875rem; font-weight: 700;
+}
+.year--missing .tag { border-color: var(--muted); color: var(--muted); }
+
+/* ---------- Quiet note on adjusted figures ---------- */
+.mark {
+  color: var(--kraft-deep); text-decoration: none; font-weight: 700;
+  font-size: 0.75em; vertical-align: super; line-height: 0; padding: 0 0.15em;
+}
+.mark:hover { color: var(--blue); }
+.mark { position: relative; }
+/* A tappable area around the tiny asterisk. */
+.mark::after { content: ''; position: absolute; inset: -12px -10px; }
+
+/* ---------- Year notices: "this year's data had problems" ---------- */
+.notice {
+  display: flex; gap: 0.625rem; align-items: flex-start;
+  border-radius: 6px; padding: 0.75rem 0.875rem; font-size: 0.9375rem; line-height: 1.45;
+}
+.notice--warn { background: #FBEBD2; color: #7A4A12; }
+.notice--info { background: #E7ECF7; color: var(--blue); }
+.notice__icon { flex: none; margin-top: 0.1rem; }
+.notice__title { font-weight: 700; color: inherit; }
+.notice__list { display: grid; gap: 0.125rem; margin-top: 0.25rem; }
+.notice__list a { color: inherit; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; }
+.notice__list a:hover { text-decoration-thickness: 2px; }
+/* 44px tap targets without making the box tall. */
+.notice__list a { display: inline-block; padding-block: 0.375rem; margin-block: -0.25rem; }
+.detail .notice { margin-top: 1rem; }
+
+/* ---------- About the data (always open) ---------- */
+.notes { background: var(--liner); padding-block: var(--section); }
+.notes__list { display: grid; gap: var(--gap); margin-top: 2.25rem; }
+@media (min-width: 56rem) { .notes__list { grid-template-columns: 1fr 1fr; } }
+.note {
+  background: var(--paper); border-radius: 6px; padding: 1.25rem 1.375rem;
+  display: flex; flex-direction: column; gap: 0.625rem;
+  border-left: 4px solid #B8B0A2;
+}
+.note:has(.note__badge--fixed) { border-left-color: #C98A2E; }
+.note:focus { outline: none; }
+/* Arriving from a year's notice: flash the entry so the reader sees where they landed. */
+.note:target { box-shadow: 0 0 0 3px var(--blue); }
+@media (prefers-reduced-motion: no-preference) {
+  .note:target { animation: landed 1.6s ease-out; }
+  @keyframes landed { from { background: #E7ECF7; } to { background: var(--paper); } }
+}
+.note__badge { font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.note__badge--fixed { color: #7A4A12; }
+.note__title { font-size: 1.125rem; }
+.note__body { display: grid; gap: 0.75rem; }
+.note__body dt { font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.note__body dd { color: var(--ink); }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--blue); color: #DCE3F5; padding-block: 3rem 2.5rem; }
+.footer__inner { display: grid; gap: 0.75rem; }
+.footer__name {
+  color: var(--kraft);
+  font-size: clamp(2rem, 1rem + 5vw, 4.5rem);
+  font-weight: 900; font-stretch: 125%; line-height: 1; letter-spacing: -0.01em;
+}
